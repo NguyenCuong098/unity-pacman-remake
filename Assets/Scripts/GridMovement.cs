@@ -44,7 +44,7 @@ public class GridMovement : MonoBehaviour
         transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
     }
 
-    private bool IsTileWalkable(Vector3 tilePosition)
+    public bool IsTileWalkable(Vector3 tilePosition)
     {
         Tilemap wallTileMap = GameManager.Instance.GetWallTileMap();
 
@@ -56,5 +56,15 @@ public class GridMovement : MonoBehaviour
             return true;
         }
         return false;
+    }
+
+    public Vector3Int GetCurrentMoveDirection()
+    {
+        return currectMoveDirection;
+    }
+
+    public Vector3Int GetTargetPosition()
+    {
+        return targetPosition;
     }
 }

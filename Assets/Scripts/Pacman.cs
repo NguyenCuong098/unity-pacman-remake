@@ -7,11 +7,14 @@ public class Pacman : MonoBehaviour
 {
     [SerializeField] private LayerMask pelletLayer;
 
+    public static Pacman Instance { get; private set; }
+
     private Vector2Int inputDirection;
     private GridMovement gridMovement;
 
     private void Awake()
     {
+        Instance = this;
         gridMovement = GetComponent<GridMovement>();
     }
 
@@ -66,5 +69,10 @@ public class Pacman : MonoBehaviour
             }
             Destroy(collider.gameObject);
         }
+    }
+
+    public Vector3Int GetVector3IntPacmanPosition()
+    {
+        return Vector3Int.RoundToInt(transform.position);
     }
 }
