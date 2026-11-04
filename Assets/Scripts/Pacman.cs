@@ -5,24 +5,21 @@ using UnityEngine.Tilemaps;
 
 public class Pacman : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 5f;
-    [SerializeField] private Tilemap wallTileMap;
     [SerializeField] private LayerMask pelletLayer;
 
     private Vector2Int inputDirection;
-    private Vector3Int currectMoveDirection;
-    private Vector3Int nextMoveDirection;
-    private Vector3Int targetPosition;
+    private GridMovement gridMovement;
 
     private void Awake()
     {
-        targetPosition = Vector3Int.RoundToInt(transform.position);
+        gridMovement = GetComponent<GridMovement>();
     }
 
     private void Update()
     {
         HandleInput();
-        HandleGridMovement();
+        gridMovement.HandleGridMovement(inputDirection);
+        EatPellets();
     }
 
     private void HandleInput()
@@ -45,53 +42,12 @@ public class Pacman : MonoBehaviour
         }
     }
 
-    private void HandleGridMovement()
-    {
-        if (transform.position == targetPosition)
-        {
-            EatPellets();
-
-            nextMoveDirection = new Vector3Int(inputDirection.x, inputDirection.y, 0);
-            Vector3 nextPosition = transform.position + nextMoveDirection;
-
-            if (IsTileWalkable(nextPosition))
-            {
-                targetPosition = Vector3Int.RoundToInt(nextPosition);
-                currectMoveDirection = nextMoveDirection;
-            }
-            else
-            {
-                nextPosition = transform.position + currectMoveDirection;
-
-                if (!IsTileWalkable(nextPosition))
-                {
-                    nextPosition = Vector3Int.RoundToInt(transform.position);
-                }
-
-                targetPosition = Vector3Int.RoundToInt(nextPosition);
-            }
-        }
-
-        transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
-    }
-
-    private bool IsTileWalkable(Vector3 tilePosition)
-    {
-        Vector3Int cellPosition = wallTileMap.WorldToCell(tilePosition);
-        TileBase tile = wallTileMap.GetTile(cellPosition);
-        if (tile == null)
-        {
-            return true;
-        }
-        return false;
-    }
-
     private void EatPellets()
     {
         // Pacman visual is misaligned compare to the parent object to align with the map
         Vector3 currentPosition = transform.position + new Vector3(.5f, .5f, 0);
 
-        float circleRadius = .1f;
+        float circleRadius = .3f;
         Collider2D collider = Physics2D.OverlapCircle(currentPosition, circleRadius, pelletLayer);
 
         if (collider != null)
