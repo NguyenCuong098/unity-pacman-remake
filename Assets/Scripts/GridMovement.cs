@@ -1,4 +1,3 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -8,40 +7,40 @@ public class GridMovement : MonoBehaviour
     
     private Vector3Int currectMoveDirection;
     private Vector3Int nextMoveDirection;
-    private Vector3Int targetPosition;
+    private Vector3Int targetTile;
 
     private void Awake()
     {
-        targetPosition = Vector3Int.RoundToInt(transform.position);
+        targetTile = Vector3Int.RoundToInt(transform.position);
     }
 
     public void HandleGridMovement(Vector2Int inputDirection)
     {
-        if (transform.position == targetPosition)
+        if (transform.position == targetTile)
         {
         
             nextMoveDirection = new Vector3Int(inputDirection.x, inputDirection.y, 0);
-            Vector3 nextPosition = transform.position + nextMoveDirection;
+            Vector3 nextTile = transform.position + nextMoveDirection;
 
-            if (IsTileWalkable(nextPosition))
+            if (IsTileWalkable(nextTile))
             {
-                targetPosition = Vector3Int.RoundToInt(nextPosition);
+                targetTile = Vector3Int.RoundToInt(nextTile);
                 currectMoveDirection = nextMoveDirection;
             }
             else
             {
-                nextPosition = transform.position + currectMoveDirection;
+                nextTile = transform.position + currectMoveDirection;
 
-                if (!IsTileWalkable(nextPosition))
+                if (!IsTileWalkable(nextTile))
                 {
-                    nextPosition = Vector3Int.RoundToInt(transform.position);
+                    nextTile = Vector3Int.RoundToInt(transform.position);
                 }
 
-                targetPosition = Vector3Int.RoundToInt(nextPosition);
+                targetTile = Vector3Int.RoundToInt(nextTile);
             }
         }
 
-        transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position, targetTile, moveSpeed * Time.deltaTime);
     }
 
     public bool IsTileWalkable(Vector3 tilePosition)
@@ -63,8 +62,8 @@ public class GridMovement : MonoBehaviour
         return currectMoveDirection;
     }
 
-    public Vector3Int GetTargetPosition()
+    public Vector3Int GetTargetTile()
     {
-        return targetPosition;
+        return targetTile;
     }
 }
