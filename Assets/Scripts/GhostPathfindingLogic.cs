@@ -1,0 +1,51 @@
+using UnityEngine;
+
+public class GhostPathfindingLogic : MonoBehaviour
+{
+    private Vector2Int[] possibleInputs = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
+    private GridMovement gridMovement;
+    private bool canReverse = false;
+
+    private void Awake()
+    {
+        gridMovement = GetComponent<GridMovement>();
+    }
+
+    public Vector2Int CalculateNextInput(Vector3Int startingPosition, Vector3Int targetPosition)
+    {
+        float minDistance = float.MaxValue;
+        Vector2Int inputVector = Vector2Int.zero;
+
+        for (int i = 0; i < possibleInputs.Length; i++)
+        {
+            Vector3Int possibleDirection = new Vector3Int(possibleInputs[i].x, possibleInputs[i].y, 0);
+            Vector3Int possiblePosition = startingPosition + possibleDirection;
+
+            if (!canReverse)
+            {
+                if (IsReversingDirection(possibleDirection)) { continue; }
+            }
+            if (!gridMovement.IsTileWalkable(possiblePosition)) { continue; }
+
+            Vector3 vectorToPacman = targetPosition - possiblePosition;
+            float distanceToPacman = vectorToPacman.sqrMagnitude;
+
+            if (distanceToPacman < minDistance)
+            {
+                inputVector = possibleInputs[i];
+                minDistance = distanceToPacman;
+            }
+        }
+
+        return inputVector;
+    }
+
+    private bool IsReversingDirection(Vector3 direction)
+    {
+        if (direction == -gridMovement.GetCurrentMoveDirection())
+        {
+            return true;
+        }
+        return false;
+    }
+}
