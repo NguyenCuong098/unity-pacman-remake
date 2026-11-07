@@ -1,13 +1,11 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Tilemaps;
 
 public class Pacman : MonoBehaviour
 {
-    [SerializeField] private LayerMask pelletLayer;
-
     public static Pacman Instance { get; private set; }
+
+    [SerializeField] private LayerMask pelletLayer;
 
     private Vector2Int inputDirection;
     private GridMovement gridMovement;
@@ -59,10 +57,10 @@ public class Pacman : MonoBehaviour
             {
                 switch (pellet.GetPelletType())
                 {
-                    case PelletType.Normal_Pellet:
+                    case Pellet.PelletType.Normal_Pellet:
                         Debug.Log("Normal Pellet");
                         break;
-                    case PelletType.Power_Pellet:
+                    case Pellet.PelletType.Power_Pellet:
                         Debug.Log("Power Pellet");
                         break;
                 }
