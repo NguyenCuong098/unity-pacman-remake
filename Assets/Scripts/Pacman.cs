@@ -1,9 +1,11 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Pacman : MonoBehaviour
 {
     public static Pacman Instance { get; private set; }
+    public event EventHandler OnPowerPelletEaten;
 
     [SerializeField] private LayerMask pelletLayer;
 
@@ -58,10 +60,10 @@ public class Pacman : MonoBehaviour
                 switch (pellet.GetPelletType())
                 {
                     case Pellet.PelletType.Normal_Pellet:
-                        Debug.Log("Normal Pellet");
+                        
                         break;
                     case Pellet.PelletType.Power_Pellet:
-                        Debug.Log("Power Pellet");
+                        OnPowerPelletEaten?.Invoke(this, EventArgs.Empty);
                         break;
                 }
             }

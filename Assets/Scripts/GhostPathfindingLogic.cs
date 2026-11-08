@@ -1,3 +1,5 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GhostPathfindingLogic : MonoBehaviour
@@ -34,6 +36,24 @@ public class GhostPathfindingLogic : MonoBehaviour
         }
 
         return inputVector;
+    }
+
+    public List<Vector2Int> CalculateRandomInputs(Vector3Int startingPosition)
+    {
+        List<Vector2Int> inputList = new List<Vector2Int>();
+
+        for (int i = 0; i < possibleInputs.Length; i++)
+        {
+            Vector3Int possibleDirection = new Vector3Int(possibleInputs[i].x, possibleInputs[i].y, 0);
+            Vector3Int possiblePosition = startingPosition + possibleDirection;
+
+            if (IsReversingDirection(possibleDirection)) { continue; }
+            if (!gridMovement.IsTileWalkable(possiblePosition)) { continue; }
+
+            inputList.Add(possibleInputs[i]);
+        }
+
+        return inputList;
     }
 
     private bool IsReversingDirection(Vector3 direction)

@@ -72,4 +72,9 @@ public class GridMovement : MonoBehaviour
         targetTile = targetTile - currectMoveDirection;
         currectMoveDirection = -currectMoveDirection;
     }
+
+    public void SetMoveSpeed(float moveSpeed)
+    {
+        this.moveSpeed = moveSpeed;
+    }
 }

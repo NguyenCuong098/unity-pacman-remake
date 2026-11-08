@@ -8,14 +8,17 @@ public class GameManager : MonoBehaviour
     public event EventHandler<OnStateChangedEventArgs> OnStateChanged;
     public class OnStateChangedEventArgs : EventArgs
     {
-        public Ghost.GhostState ghostState;
+        public Ghost.GhostState ghostStateEventArgs;
     }
 
     [SerializeField] private Tilemap wallTileMap;
 
     private StateDuration[] stateDurations;
     private float timer = 0f;
+    private float frightenTimer = 6f;
     private int index = 0;
+    private Ghost.GhostState ghostState;
+    private Ghost.GhostState currentNormalGhostState;
 
 
     private void Awake()
@@ -24,15 +27,68 @@ public class GameManager : MonoBehaviour
         InitializeStateDurantionList();
     }
 
+    private void Start()
+    {
+        Pacman.Instance.OnPowerPelletEaten += Pacman_OnPowerPelletEaten;
+    }
+
+    private void Pacman_OnPowerPelletEaten(object sender, EventArgs e)
+    {
+        ghostState = Ghost.GhostState.Frighten;
+        OnStateChanged?.Invoke(this, new OnStateChangedEventArgs
+        {
+            ghostStateEventArgs = ghostState
+        });
+        frightenTimer = 6f;
+    }
+
     private void Update()
+    {
+        if (ghostState == Ghost.GhostState.Frighten)
+        {
+            HandleFrighterTimer();
+        }
+        else
+        {
+            HandleNormalStateTimer();
+        }
+    }
+
+    public Tilemap GetWallTileMap()
+    {
+        return wallTileMap;
+    }
+
+    private void HandleFrighterTimer()
+    {
+        frightenTimer -= Time.deltaTime;
+
+        if (frightenTimer <= 0)
+        {
+            ghostState = currentNormalGhostState;
+
+            OnStateChanged?.Invoke(this, new OnStateChangedEventArgs
+            {
+                ghostStateEventArgs = ghostState
+            });
+
+            frightenTimer = 6f;
+        }
+        return;
+    }
+
+    private void HandleNormalStateTimer()
     {
         if (timer <= 0f)
         {
             timer = stateDurations[index].duration;
 
+            ghostState = stateDurations[index].ghostState;
+            currentNormalGhostState = ghostState;
+
             OnStateChanged?.Invoke(this, new OnStateChangedEventArgs
             {
-                ghostState = stateDurations[index].ghostState
+                ghostStateEventArgs = ghostState
             });
 
             if (index < stateDurations.Length - 1)
@@ -41,11 +97,6 @@ public class GameManager : MonoBehaviour
             }
         }
         timer -= Time.deltaTime;
-    }
-
-    public Tilemap GetWallTileMap()
-    {
-        return wallTileMap;
     }
 
     private void InitializeStateDurantionList()
