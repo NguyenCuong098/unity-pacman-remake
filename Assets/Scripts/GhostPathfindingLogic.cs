@@ -4,7 +4,6 @@ public class GhostPathfindingLogic : MonoBehaviour
 {
     private Vector2Int[] possibleInputs = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
     private GridMovement gridMovement;
-    private bool canReverse = false;
 
     private void Awake()
     {
@@ -20,11 +19,8 @@ public class GhostPathfindingLogic : MonoBehaviour
         {
             Vector3Int possibleDirection = new Vector3Int(possibleInputs[i].x, possibleInputs[i].y, 0);
             Vector3Int possiblePosition = startingPosition + possibleDirection;
-
-            if (!canReverse)
-            {
-                if (IsReversingDirection(possibleDirection)) { continue; }
-            }
+            
+            if (IsReversingDirection(possibleDirection)) { continue; }
             if (!gridMovement.IsTileWalkable(possiblePosition)) { continue; }
 
             Vector3 vectorToPacman = targetPosition - possiblePosition;

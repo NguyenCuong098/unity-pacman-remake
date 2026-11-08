@@ -16,6 +16,7 @@ public class Ghost : MonoBehaviour
     private GhostPathfindingLogic ghostPathfindingLogic;
     private GridMovement gridMovement;
     private Vector2Int inputVector;
+    private bool forcedReverse = false;
 
     private void Awake()
     {
@@ -31,6 +32,7 @@ public class Ghost : MonoBehaviour
     private void GameManager_OnStateChanged(object sender, GameManager.OnStateChangedEventArgs e)
     {
         ghostState = e.ghostState;
+        forcedReverse = true;
     }
 
     private void Update()
@@ -61,11 +63,25 @@ public class Ghost : MonoBehaviour
 
     private void GhostLogic(Vector3Int targetPosition)
     {
+        if (forcedReverse)
+        {
+            gridMovement.ReverseCurrentMovement();
+            forcedReverse = false;
+        }
+
         if (transform.position == gridMovement.GetTargetTile())
         {
             inputVector = ghostPathfindingLogic.CalculateNextInput(Vector3Int.RoundToInt(transform.position), targetPosition);
         }
 
         gridMovement.HandleGridMovement(inputVector);
+    }
+
+    private void OnDestroy()
+    {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.OnStateChanged -= GameManager_OnStateChanged;
+        }
     }
 }

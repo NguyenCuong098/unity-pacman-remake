@@ -66,4 +66,10 @@ public class GridMovement : MonoBehaviour
     {
         return targetTile;
     }
+
+    public void ReverseCurrentMovement()
+    {
+        targetTile = targetTile - currectMoveDirection;
+        currectMoveDirection = -currectMoveDirection;
+    }
 }
