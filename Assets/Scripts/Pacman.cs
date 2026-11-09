@@ -22,7 +22,10 @@ public class Pacman : MonoBehaviour
     {
         HandleInput();
         gridMovement.HandleGridMovement(inputDirection);
-        EatPellets();
+        if (transform.position == gridMovement.GetTargetTile())
+        {
+            EatPellets();
+        }
     }
 
     private void HandleInput()
@@ -67,6 +70,7 @@ public class Pacman : MonoBehaviour
                         break;
                 }
             }
+
             Destroy(collider.gameObject);
         }
     }
