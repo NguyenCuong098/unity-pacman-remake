@@ -25,13 +25,13 @@ public class GhostPathfindingLogic : MonoBehaviour
             if (IsReversingDirection(possibleDirection)) { continue; }
             if (!gridMovement.IsTileWalkable(possiblePosition)) { continue; }
 
-            Vector3 vectorToPacman = targetPosition - possiblePosition;
-            float distanceToPacman = vectorToPacman.sqrMagnitude;
+            Vector3 vectorToTargetPosition = targetPosition - possiblePosition;
+            float distanceToTargetPosition = vectorToTargetPosition.sqrMagnitude;
 
-            if (distanceToPacman < minDistance)
+            if (distanceToTargetPosition < minDistance)
             {
                 inputVector = possibleInputs[i];
-                minDistance = distanceToPacman;
+                minDistance = distanceToTargetPosition;
             }
         }
 
