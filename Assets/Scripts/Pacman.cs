@@ -11,6 +11,7 @@ public class Pacman : MonoBehaviour
 
     private Vector2Int inputDirection;
     private GridMovement gridMovement;
+    private bool isDead = false;
 
     private void Awake()
     {
@@ -21,7 +22,11 @@ public class Pacman : MonoBehaviour
     private void Update()
     {
         HandleInput();
+
         gridMovement.HandleGridMovement(inputDirection);
+
+        CheckGhostCollision();
+
         if (transform.position == gridMovement.GetTargetTile())
         {
             EatPellets();
@@ -72,6 +77,29 @@ public class Pacman : MonoBehaviour
             }
 
             Destroy(collider.gameObject);
+        }
+    }
+
+    private void CheckGhostCollision()
+    {
+        Ghost[] ghosts = GameManager.Instance.GetGhosts();
+        for (int i = 0; i < ghosts.Length; i++)
+        {
+            if (ghosts[i].GetCurrentGhostState() == Ghost.GhostState.Dead) { continue; }
+
+            Vector3 vectorToGhost = ghosts[i].transform.position - transform.position;
+            float distanceToGhost = vectorToGhost.sqrMagnitude;
+
+            if (distanceToGhost >= .5f) { continue; }
+
+            if (ghosts[i].GetCurrentGhostState() == Ghost.GhostState.Frighten)
+            {
+                ghosts[i].Die();
+            }
+            else
+            {
+                isDead = true;
+            }
         }
     }
 

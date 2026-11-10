@@ -12427,7 +12427,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98188ee3bafd597468a7b241ba5f9362, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  wallTileMap: {fileID: 472379312}
+  wallTilemap: {fileID: 472379312}
+  ghosts:
+  - {fileID: 2122362657}
 --- !u!1001 &749289775
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20742,6 +20744,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2638976539104361221, guid: 7a0647c4dc54afc4aa7635900a204612, type: 3}
   m_PrefabInstance: {fileID: 1852478897}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1881303593
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1881303594}
+  m_Layer: 0
+  m_Name: SpawnDoor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1881303594
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881303593}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 3, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1895208961
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22085,6 +22118,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ghost
   favoriteCorner: {fileID: 1260699341}
+  spawnDoor: {fileID: 1881303594}
 --- !u!1001 &2131226141
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22344,3 +22378,4 @@ SceneRoots:
   - {fileID: 668779815}
   - {fileID: 749137897}
   - {fileID: 1260699341}
+  - {fileID: 1881303594}

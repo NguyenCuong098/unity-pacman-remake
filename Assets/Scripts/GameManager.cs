@@ -11,7 +11,8 @@ public class GameManager : MonoBehaviour
         public Ghost.GhostState ghostStateEventArgs;
     }
 
-    [SerializeField] private Tilemap wallTileMap;
+    [SerializeField] private Tilemap wallTilemap;
+    [SerializeField] private Ghost[] ghosts;
 
     private StateDuration[] stateDurations;
     private float timer = 0f;
@@ -25,6 +26,7 @@ public class GameManager : MonoBehaviour
     {
         Instance = this;
         InitializeStateDurantionList();
+
     }
 
     private void Start()
@@ -56,7 +58,12 @@ public class GameManager : MonoBehaviour
 
     public Tilemap GetWallTileMap()
     {
-        return wallTileMap;
+        return wallTilemap;
+    }
+
+    public Ghost[] GetGhosts()
+    {
+        return ghosts;
     }
 
     private void HandleFrighterTimer()
