@@ -13,6 +13,7 @@ public class Ghost : MonoBehaviour
     }
 
     [SerializeField] private Transform favoriteCorner;
+    [SerializeField] private Transform spawnDoor;
 
     private GhostState ghostState;
     private GhostPathfindingLogic ghostPathfindingLogic;
@@ -33,30 +34,32 @@ public class Ghost : MonoBehaviour
 
     private void GameManager_OnStateChanged(object sender, GameManager.OnStateChangedEventArgs e)
     {
-        ghostState = e.ghostStateEventArgs;
+        if (ghostState != GhostState.Dead)
+        {
+            ghostState = e.ghostStateEventArgs;
+        }
+
         forcedReverse = true;
 
-        switch (ghostState)
-        {
-            case GhostState.Chase:
-                gridMovement.SetMoveSpeed(5f);
-                break;
-            case GhostState.Scatter:
-                gridMovement.SetMoveSpeed(5f);
-                break;
-            case GhostState.Frighten:
-                gridMovement.SetMoveSpeed(2.5f);
-                break;
-            case GhostState.Dead:
-                gridMovement.SetMoveSpeed(10f);
-                break;
-        }
-        Debug.Log(ghostState);
+        SetGhostSpeed();
     }
 
     private void Update()
     {
         GhostBehavior();
+    }
+
+    public GhostState GetCurrentGhostState()
+    {
+        return ghostState;
+    }
+
+    public void Die()
+    {
+        ghostState = GhostState.Dead;
+        forcedReverse = true;
+
+        SetGhostSpeed();
     }
 
     private void GhostBehavior()
@@ -66,22 +69,23 @@ public class Ghost : MonoBehaviour
         {
             case GhostState.Chase:
                 targetPosition = Pacman.Instance.GetVector3IntPacmanPosition();
-                ChaseLogic(targetPosition);
+                MoveLogic(targetPosition);
                 break;
             case GhostState.Scatter:
                 targetPosition = Vector3Int.RoundToInt(favoriteCorner.position);
-                ScatterLogic(targetPosition);
+                MoveLogic(targetPosition);
                 break;
             case GhostState.Frighten:
-                FrightenLogic();
+                RandomizeMoveLogic();
                 break;
             case GhostState.Dead:
-
+                targetPosition = Vector3Int.RoundToInt(spawnDoor.position);
+                MoveLogic(targetPosition);
                 break;
         }
     }
 
-    private void ChaseLogic(Vector3Int targetPosition)
+    private void MoveLogic(Vector3Int targetPosition)
     {
         CheckForcedReverse();
 
@@ -89,21 +93,11 @@ public class Ghost : MonoBehaviour
         {
             inputVector = ghostPathfindingLogic.CalculateNextInput(Vector3Int.RoundToInt(transform.position), targetPosition);
         }
+
         gridMovement.HandleGridMovement(inputVector);
     }
 
-    private void ScatterLogic(Vector3Int targetPosition)
-    {
-        CheckForcedReverse();
-
-        if (transform.position == gridMovement.GetTargetTile())
-        {
-            inputVector = ghostPathfindingLogic.CalculateNextInput(Vector3Int.RoundToInt(transform.position), targetPosition);
-        }
-        gridMovement.HandleGridMovement(inputVector);
-    }
-
-    private void FrightenLogic()
+    private void RandomizeMoveLogic()
     {
         CheckForcedReverse();
 
@@ -123,6 +117,25 @@ public class Ghost : MonoBehaviour
         {
             gridMovement.ReverseCurrentMovement();
             forcedReverse = false;
+        }
+    }
+
+    private void SetGhostSpeed()
+    {
+        switch (ghostState)
+        {
+            case GhostState.Chase:
+                gridMovement.SetMoveSpeed(5f);
+                break;
+            case GhostState.Scatter:
+                gridMovement.SetMoveSpeed(5f);
+                break;
+            case GhostState.Frighten:
+                gridMovement.SetMoveSpeed(2.5f);
+                break;
+            case GhostState.Dead:
+                gridMovement.SetMoveSpeed(10f);
+                break;
         }
     }
 
