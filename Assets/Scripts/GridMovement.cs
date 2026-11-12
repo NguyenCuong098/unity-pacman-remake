@@ -77,4 +77,10 @@ public class GridMovement : MonoBehaviour
     {
         this.moveSpeed = moveSpeed;
     }
+
+    public void ResetGridMovement()
+    {
+        targetTile = Vector3Int.RoundToInt(transform.position);
+        currectMoveDirection = Vector3Int.zero;
+    }
 }

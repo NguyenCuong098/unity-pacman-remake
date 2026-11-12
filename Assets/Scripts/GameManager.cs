@@ -66,6 +66,11 @@ public class GameManager : MonoBehaviour
         return ghosts;
     }
 
+    public Ghost.GhostState GetCurrentGhostState()
+    {
+        return currentNormalGhostState;
+    }
+
     private void HandleFrighterTimer()
     {
         frightenTimer -= Time.deltaTime;

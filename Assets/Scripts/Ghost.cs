@@ -1,5 +1,5 @@
+using System;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 
 public class Ghost : MonoBehaviour
@@ -14,12 +14,17 @@ public class Ghost : MonoBehaviour
 
     [SerializeField] private Transform favoriteCorner;
     [SerializeField] private Transform spawnDoor;
+    [SerializeField] private Transform insideSpawn;
+    [SerializeField] private Transform ghostVisual;
 
     private GhostState ghostState;
     private GhostPathfindingLogic ghostPathfindingLogic;
     private GridMovement gridMovement;
     private Vector2Int inputVector;
     private bool forcedReverse = false;
+    private enum DeadPhase { ReturingToSpawn, EnteringSpawn, ExitingSpawn }
+    private DeadPhase deadPhase = DeadPhase.ReturingToSpawn;
+    private Vector3 defaultVisualPosition = new Vector3(.5f, .5f, 0);
 
     private void Awake()
     {
@@ -37,11 +42,11 @@ public class Ghost : MonoBehaviour
         if (ghostState != GhostState.Dead)
         {
             ghostState = e.ghostStateEventArgs;
+            forcedReverse = true;
+            SetGhostSpeed();
         }
 
-        forcedReverse = true;
-
-        SetGhostSpeed();
+        Debug.Log(ghostState);
     }
 
     private void Update()
@@ -58,6 +63,8 @@ public class Ghost : MonoBehaviour
     {
         ghostState = GhostState.Dead;
         forcedReverse = true;
+
+        deadPhase = DeadPhase.ReturingToSpawn;
 
         SetGhostSpeed();
     }
@@ -79,8 +86,7 @@ public class Ghost : MonoBehaviour
                 RandomizeMoveLogic();
                 break;
             case GhostState.Dead:
-                targetPosition = Vector3Int.RoundToInt(spawnDoor.position);
-                MoveLogic(targetPosition);
+                DeadLogic();
                 break;
         }
     }
@@ -104,11 +110,62 @@ public class Ghost : MonoBehaviour
         if (transform.position == gridMovement.GetTargetTile())
         {
             List<Vector2Int> inputList = ghostPathfindingLogic.CalculateRandomInputs(Vector3Int.RoundToInt(transform.position));
-            int index = Random.Range(0, inputList.Count);
+            int index = UnityEngine.Random.Range(0, inputList.Count);
             inputVector = inputList[index];
         }
 
         gridMovement.HandleGridMovement(inputVector);
+    }
+
+    private void DeadLogic()
+    { 
+        switch(deadPhase)
+        {
+            case DeadPhase.ReturingToSpawn:
+                Vector3Int targetPosition = Vector3Int.RoundToInt(spawnDoor.position);
+                MoveLogic(targetPosition);
+
+                if (transform.position == spawnDoor.position)
+                {
+                    deadPhase = DeadPhase.EnteringSpawn;
+                }
+                break;
+            case DeadPhase.EnteringSpawn:
+                MoveInsideSpawn();
+                break;
+            case DeadPhase.ExitingSpawn:
+                MoveOutsideSpawn();
+                break;
+        }
+    }
+
+    private void MoveInsideSpawn()
+    {
+        // Align the ghost visual with the spawn door
+        ghostVisual.localPosition = new Vector3(0, .5f, 0);
+
+        float moveSpeed = 5;
+        transform.position = Vector3.MoveTowards(transform.position, insideSpawn.position, moveSpeed * Time.deltaTime);
+
+        if (transform.position == insideSpawn.position)
+        {
+            deadPhase = DeadPhase.ExitingSpawn;
+        }
+    }
+
+    private void MoveOutsideSpawn()
+    {
+        float moveSpeed = 5;
+        transform.position = Vector3.MoveTowards(transform.position, spawnDoor.position, moveSpeed * Time.deltaTime);
+
+        if (transform.position == spawnDoor.position)
+        {
+            ghostVisual.localPosition = defaultVisualPosition;
+            SetGhostStateToCurrentGhostState();
+            gridMovement.ResetGridMovement();
+
+            deadPhase = DeadPhase.ReturingToSpawn;
+        }
     }
 
     private void CheckForcedReverse()
@@ -137,6 +194,12 @@ public class Ghost : MonoBehaviour
                 gridMovement.SetMoveSpeed(10f);
                 break;
         }
+    }
+
+    private void SetGhostStateToCurrentGhostState()
+    {
+        ghostState = GameManager.Instance.GetCurrentGhostState();
+        SetGhostSpeed();
     }
 
     private void OnDestroy()
