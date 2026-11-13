@@ -17,6 +17,7 @@ public class Ghost : MonoBehaviour
     [SerializeField] private Transform insideSpawn;
     [SerializeField] private Transform ghostVisual;
 
+    protected Vector3Int targetPosition;
     private GhostState ghostState;
     private GhostPathfindingLogic ghostPathfindingLogic;
     private GridMovement gridMovement;
@@ -69,18 +70,21 @@ public class Ghost : MonoBehaviour
         SetGhostSpeed();
     }
 
+    protected virtual void SetChaseTarget()
+    {
+        targetPosition = Vector3Int.zero;
+    }
+
     private void GhostBehavior()
     {
-        Vector3Int targetPosition = Vector3Int.zero;
         switch (ghostState)
         {
             case GhostState.Chase:
-                targetPosition = Pacman.Instance.GetVector3IntPacmanPosition();
+                SetChaseTarget();
                 MoveLogic(targetPosition);
                 break;
             case GhostState.Scatter:
-                targetPosition = Vector3Int.RoundToInt(favoriteCorner.position);
-                MoveLogic(targetPosition);
+                MoveLogic(Vector3Int.RoundToInt(favoriteCorner.position));
                 break;
             case GhostState.Frighten:
                 RandomizeMoveLogic();
@@ -90,7 +94,6 @@ public class Ghost : MonoBehaviour
                 break;
         }
     }
-
     private void MoveLogic(Vector3Int targetPosition)
     {
         CheckForcedReverse();
