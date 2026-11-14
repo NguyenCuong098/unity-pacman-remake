@@ -107,4 +107,9 @@ public class Pacman : MonoBehaviour
     {
         return Vector3Int.RoundToInt(transform.position);
     }
+
+    public Vector3Int GetPacmanCurrentMoveDirection()
+    {
+        return gridMovement.GetCurrentMoveDirection();
+    }
 }
