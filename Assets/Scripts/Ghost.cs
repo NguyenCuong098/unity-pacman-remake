@@ -33,7 +33,7 @@ public class Ghost : MonoBehaviour
         gridMovement = GetComponent<GridMovement>();
     }
 
-    private void Start()
+    protected virtual void Start()
     {
         GameManager.Instance.OnStateChanged += GameManager_OnStateChanged;
     }
