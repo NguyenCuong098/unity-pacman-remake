@@ -12,7 +12,7 @@ public class Ghost : MonoBehaviour
         Dead,
     }
 
-    [SerializeField] private Transform favoriteCorner;
+    [SerializeField] protected Transform favoriteCorner;
     [SerializeField] private Transform spawnDoor;
     [SerializeField] private Transform insideSpawn;
     [SerializeField] private Transform ghostVisual;
