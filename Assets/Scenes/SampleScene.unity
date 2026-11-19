@@ -2408,7 +2408,7 @@ Transform:
   m_GameObject: {fileID: 253449069}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: 0.5, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2996,7 +2996,7 @@ Transform:
   m_GameObject: {fileID: 307432433}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: 0.5, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7284,66 +7284,6 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: -3, y: 1, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 20
-      m_TileSpriteIndex: 24
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: -2, y: 1, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 20
-      m_TileSpriteIndex: 24
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: -1, y: 1, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 20
-      m_TileSpriteIndex: 24
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 0, y: 1, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 20
-      m_TileSpriteIndex: 24
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 1, y: 1, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 20
-      m_TileSpriteIndex: 24
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 2, y: 1, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 20
-      m_TileSpriteIndex: 24
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
   - first: {x: 3, y: 1, z: 0}
     second:
       serializedVersion: 2
@@ -9897,7 +9837,7 @@ Tilemap:
     m_RefCount: 28
     m_Data: {fileID: 11400000, guid: e41168b4e19d0bd478c3b529275f2605, type: 2}
   - serializedVersion: 2
-    m_RefCount: 82
+    m_RefCount: 76
     m_Data: {fileID: 11400000, guid: b3ce5b90846e31c42b471a936c9ef08a, type: 2}
   - serializedVersion: 2
     m_RefCount: 1
@@ -10006,7 +9946,7 @@ Tilemap:
     m_RefCount: 2
     m_Data: {fileID: 21300000, guid: 10fbf9dc56da36c45a97cdf11ee1ff64, type: 3}
   - serializedVersion: 2
-    m_RefCount: 82
+    m_RefCount: 76
     m_Data: {fileID: 21300000, guid: e52ee8a5840dcaf4499f536c1580873c, type: 3}
   - serializedVersion: 2
     m_RefCount: 1
@@ -10031,7 +9971,7 @@ Tilemap:
     m_Data: {fileID: 21300000, guid: edd6f6eaca1f9a445b8305efd75e8b2b, type: 3}
   m_TileMatrixArray:
   - serializedVersion: 2
-    m_RefCount: 562
+    m_RefCount: 556
     m_Data:
       e00: 1
       e01: 0
@@ -10051,7 +9991,7 @@ Tilemap:
       e33: 1
   m_TileColorArray:
   - serializedVersion: 2
-    m_RefCount: 562
+    m_RefCount: 556
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
@@ -10794,6 +10734,9 @@ MonoBehaviour:
   spawnDoor: {fileID: 1881303594}
   insideSpawn: {fileID: 869553175}
   ghostVisual: {fileID: 1829117099}
+  startInSpawn: 1
+  startDirectionInSpawn: {x: 0, y: 1, z: 0}
+  pelletCountToExit: 60
 --- !u!114 &518528460
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10828,7 +10771,7 @@ Transform:
   m_GameObject: {fileID: 518528458}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1, y: 3, z: -5}
+  m_LocalPosition: {x: 2, y: 0, z: -5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -18365,7 +18308,7 @@ Transform:
   m_GameObject: {fileID: 1448794526}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1, y: 3, z: -5}
+  m_LocalPosition: {x: 0, y: 1, z: -5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -18388,6 +18331,9 @@ MonoBehaviour:
   spawnDoor: {fileID: 1881303594}
   insideSpawn: {fileID: 869553175}
   ghostVisual: {fileID: 307432434}
+  startInSpawn: 1
+  startDirectionInSpawn: {x: 0, y: -1, z: 0}
+  pelletCountToExit: 0
 --- !u!1001 &1470196123
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19415,6 +19361,9 @@ MonoBehaviour:
   spawnDoor: {fileID: 1881303594}
   insideSpawn: {fileID: 869553175}
   ghostVisual: {fileID: 253449070}
+  startInSpawn: 1
+  startDirectionInSpawn: {x: 0, y: 1, z: 0}
+  pelletCountToExit: 30
 --- !u!114 &1612934524
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19449,7 +19398,7 @@ Transform:
   m_GameObject: {fileID: 1612934522}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1, y: 3, z: -5}
+  m_LocalPosition: {x: -2, y: 0, z: -5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -21062,7 +21011,7 @@ Transform:
   m_GameObject: {fileID: 1829117098}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: 0.5, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -22691,6 +22640,9 @@ MonoBehaviour:
   spawnDoor: {fileID: 1881303594}
   insideSpawn: {fileID: 869553175}
   ghostVisual: {fileID: 2037278248}
+  startInSpawn: 0
+  startDirectionInSpawn: {x: 0, y: 0, z: 0}
+  pelletCountToExit: 0
 --- !u!1001 &2131226141
 PrefabInstance:
   m_ObjectHideFlags: 0

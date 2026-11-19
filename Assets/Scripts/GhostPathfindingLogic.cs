@@ -21,7 +21,7 @@ public class GhostPathfindingLogic : MonoBehaviour
         {
             Vector3Int possibleDirection = new Vector3Int(possibleInputs[i].x, possibleInputs[i].y, 0);
             Vector3Int possiblePosition = startingPosition + possibleDirection;
-            
+
             if (IsReversingDirection(possibleDirection)) { continue; }
             if (!gridMovement.IsTileWalkable(possiblePosition)) { continue; }
 
@@ -54,6 +54,25 @@ public class GhostPathfindingLogic : MonoBehaviour
         }
 
         return inputList;
+    }
+
+    public Vector2Int CalculateAlternatingUpDownInput(Vector3Int startingPosition, Vector3Int startingDirection)
+    {
+        Vector3Int moveDirection = gridMovement.GetCurrentMoveDirection();
+
+        if (moveDirection != Vector3Int.up && moveDirection != Vector3Int.down)
+        {
+            return new Vector2Int(startingDirection.x, startingDirection.y);
+        }
+
+        Vector3Int nextPosition = startingPosition + moveDirection;
+
+        if (!gridMovement.IsTileWalkable(nextPosition))
+        {
+            moveDirection = -moveDirection;
+        }
+
+        return new Vector2Int(moveDirection.x, moveDirection.y);
     }
 
     private bool IsReversingDirection(Vector3 direction)

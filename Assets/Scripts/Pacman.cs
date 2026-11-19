@@ -6,12 +6,18 @@ public class Pacman : MonoBehaviour
 {
     public static Pacman Instance { get; private set; }
     public event EventHandler OnPowerPelletEaten;
+    public event EventHandler<OnPelletEatenEventArgs> OnPelletEaten;
+    public class OnPelletEatenEventArgs : EventArgs
+    {
+        public int pellets;
+    }
 
     [SerializeField] private LayerMask pelletLayer;
 
     private Vector2Int inputDirection;
     private GridMovement gridMovement;
     private bool isDead = false;
+    private int pelletsConsumed = 0;
 
     private void Awake()
     {
@@ -74,9 +80,15 @@ public class Pacman : MonoBehaviour
                         OnPowerPelletEaten?.Invoke(this, EventArgs.Empty);
                         break;
                 }
-            }
 
-            Destroy(collider.gameObject);
+                Destroy(collider.gameObject);
+                pelletsConsumed++;
+
+                OnPelletEaten(this, new OnPelletEatenEventArgs
+                {
+                    pellets = pelletsConsumed
+                });
+            }
         }
     }
 

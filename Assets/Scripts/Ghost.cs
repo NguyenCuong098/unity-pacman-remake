@@ -16,6 +16,9 @@ public class Ghost : MonoBehaviour
     [SerializeField] private Transform spawnDoor;
     [SerializeField] private Transform insideSpawn;
     [SerializeField] private Transform ghostVisual;
+    [SerializeField] private bool startInSpawn;
+    [SerializeField] private Vector3Int startDirectionInSpawn;
+    [SerializeField] private int pelletCountToExit;
 
     protected Vector3Int targetPosition;
     private GhostState ghostState;
@@ -26,21 +29,41 @@ public class Ghost : MonoBehaviour
     private enum DeadPhase { ReturingToSpawn, EnteringSpawn, ExitingSpawn }
     private DeadPhase deadPhase = DeadPhase.ReturingToSpawn;
     private Vector3 defaultVisualPosition = new Vector3(.5f, .5f, 0);
+    private bool isCenterInSpawn = false;
+    private bool isInSpawn = false;
+    private bool haveEnoughPellets = false;
 
     private void Awake()
     {
         ghostPathfindingLogic = GetComponent<GhostPathfindingLogic>();
         gridMovement = GetComponent<GridMovement>();
+
+        if (startInSpawn)
+        {
+            isInSpawn = true;
+        }
     }
 
     protected virtual void Start()
     {
         GameManager.Instance.OnStateChanged += GameManager_OnStateChanged;
+        Pacman.Instance.OnPelletEaten += Pacman_OnPelletEaten;
+    }
+
+    private void Pacman_OnPelletEaten(object sender, Pacman.OnPelletEatenEventArgs e)
+    {
+        if (!haveEnoughPellets)
+        {
+            if (pelletCountToExit <= e.pellets)
+            {
+                haveEnoughPellets = true;
+            }
+        }
     }
 
     private void GameManager_OnStateChanged(object sender, GameManager.OnStateChangedEventArgs e)
     {
-        if (ghostState != GhostState.Dead)
+        if (ghostState != GhostState.Dead && !isInSpawn)
         {
             ghostState = e.ghostStateEventArgs;
             forcedReverse = true;
@@ -52,7 +75,14 @@ public class Ghost : MonoBehaviour
 
     private void Update()
     {
-        GhostBehavior();
+        if (!isInSpawn)
+        {
+            GhostBehavior();
+        }
+        else
+        {
+            InsideSpawnLogic();
+        }
     }
 
     public GhostState GetCurrentGhostState()
@@ -120,6 +150,16 @@ public class Ghost : MonoBehaviour
         gridMovement.HandleGridMovement(inputVector);
     }
 
+    private void AlternatingMoveLogic()
+    {
+        if (transform.position == gridMovement.GetTargetTile())
+        {
+            inputVector = ghostPathfindingLogic.CalculateAlternatingUpDownInput(Vector3Int.RoundToInt(transform.position), startDirectionInSpawn);
+        }
+
+        gridMovement.HandleGridMovement(inputVector);
+    }
+
     private void DeadLogic()
     { 
         switch(deadPhase)
@@ -142,6 +182,18 @@ public class Ghost : MonoBehaviour
         }
     }
 
+    private void InsideSpawnLogic()
+    {
+        if (haveEnoughPellets)
+        {
+            MoveOutsideSpawn();
+        }
+        else
+        {
+            AlternatingMoveLogic();
+        }
+    }
+
     private void MoveInsideSpawn()
     {
         // Align the ghost visual with the spawn door
@@ -158,14 +210,28 @@ public class Ghost : MonoBehaviour
 
     private void MoveOutsideSpawn()
     {
+        if (transform.position == insideSpawn.position)
+        {
+            isCenterInSpawn = true;
+        }
+
         float moveSpeed = 5;
-        transform.position = Vector3.MoveTowards(transform.position, spawnDoor.position, moveSpeed * Time.deltaTime);
+        if (isCenterInSpawn)
+        {
+            transform.position = Vector3.MoveTowards(transform.position, spawnDoor.position, moveSpeed * Time.deltaTime);
+        }
+        else
+        {
+            transform.position = Vector3.MoveTowards(transform.position, insideSpawn.position, moveSpeed * Time.deltaTime);
+        }
 
         if (transform.position == spawnDoor.position)
         {
             ghostVisual.localPosition = defaultVisualPosition;
             SetGhostStateToCurrentGhostState();
             gridMovement.ResetGridMovement();
+            isInSpawn = false;
+            isCenterInSpawn = false;
 
             deadPhase = DeadPhase.ReturingToSpawn;
         }
@@ -210,6 +276,10 @@ public class Ghost : MonoBehaviour
         if (GameManager.Instance != null)
         {
             GameManager.Instance.OnStateChanged -= GameManager_OnStateChanged;
+        }
+        if (Pacman.Instance != null)
+        {
+            Pacman.Instance.OnPelletEaten -= Pacman_OnPelletEaten;
         }
     }
 }
