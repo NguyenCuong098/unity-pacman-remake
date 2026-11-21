@@ -11,13 +11,16 @@ public class Pacman : MonoBehaviour
     {
         public int pellets;
     }
+    public event EventHandler OnPacmanDies;
+    public event EventHandler OnFirstInput;
 
     [SerializeField] private LayerMask pelletLayer;
 
-    private Vector2Int inputDirection;
+    private Vector2Int inputDirection = Vector2Int.zero;
     private GridMovement gridMovement;
     private bool isDead = false;
     private int pelletsConsumed = 0;
+    private bool hasMoved = false;
 
     private void Awake()
     {
@@ -27,15 +30,18 @@ public class Pacman : MonoBehaviour
 
     private void Update()
     {
-        HandleInput();
-
-        gridMovement.HandleGridMovement(inputDirection);
-
-        CheckGhostCollision();
-
-        if (transform.position == gridMovement.GetTargetTile())
+        if (!isDead)
         {
-            EatPellets();
+            HandleInput();
+
+            gridMovement.HandleGridMovement(inputDirection);
+
+            CheckGhostCollision();
+
+            if (transform.position == gridMovement.GetTargetTile())
+            {
+                EatPellets();
+            }
         }
     }
 
@@ -56,6 +62,12 @@ public class Pacman : MonoBehaviour
         if (Keyboard.current.dKey.isPressed)
         {
             inputDirection = Vector2Int.right;
+        }
+
+        if (!hasMoved && inputDirection != Vector2Int.zero)
+        {
+            OnFirstInput?.Invoke(this, EventArgs.Empty);
+            hasMoved = true;
         }
     }
 
@@ -110,6 +122,7 @@ public class Pacman : MonoBehaviour
             }
             else
             {
+                OnPacmanDies?.Invoke(this, EventArgs.Empty);
                 isDead = true;
             }
         }

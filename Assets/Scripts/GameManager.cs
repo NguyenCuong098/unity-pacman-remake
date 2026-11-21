@@ -10,6 +10,12 @@ public class GameManager : MonoBehaviour
     {
         public Ghost.GhostState ghostStateEventArgs;
     }
+    public enum GameState
+    {
+        WaitingToStart,
+        Playing,
+        GameWon,    
+    }
 
     [SerializeField] private Tilemap wallTilemap;
     [SerializeField] private Ghost[] ghosts;
@@ -20,6 +26,7 @@ public class GameManager : MonoBehaviour
     private int index = 0;
     private Ghost.GhostState ghostState;
     private Ghost.GhostState currentNormalGhostState;
+    private GameState gameState = GameState.WaitingToStart;
 
 
     private void Awake()
@@ -32,6 +39,12 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         Pacman.Instance.OnPowerPelletEaten += Pacman_OnPowerPelletEaten;
+        Pacman.Instance.OnFirstInput += Pacman_OnFirstInput;
+    }
+
+    private void Pacman_OnFirstInput(object sender, EventArgs e)
+    {
+        gameState = GameState.Playing;
     }
 
     private void Pacman_OnPowerPelletEaten(object sender, EventArgs e)
@@ -46,6 +59,8 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
+        if (gameState != GameState.Playing) { return; }
+
         if (ghostState == Ghost.GhostState.Frighten)
         {
             HandleFrighterTimer();
@@ -69,6 +84,11 @@ public class GameManager : MonoBehaviour
     public Ghost.GhostState GetCurrentGhostState()
     {
         return currentNormalGhostState;
+    }
+
+    public GameState GetGameState()
+    {
+        return gameState;
     }
 
     private void HandleFrighterTimer()
@@ -125,6 +145,15 @@ public class GameManager : MonoBehaviour
             new StateDuration { ghostState = Ghost.GhostState.Chase, duration = float.MaxValue },
         };
 
+    }
+
+    private void OnDestroy()
+    {
+        if (Pacman.Instance != null)
+        {
+            Pacman.Instance.OnPowerPelletEaten -= Pacman_OnPowerPelletEaten;
+            Pacman.Instance.OnFirstInput -= Pacman_OnFirstInput;
+        }
     }
 
     private class StateDuration

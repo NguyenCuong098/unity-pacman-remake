@@ -75,6 +75,8 @@ public class Ghost : MonoBehaviour
 
     private void Update()
     {
+        if (GameManager.Instance.GetGameState() != GameManager.GameState.Playing) { return; }
+
         if (!isInSpawn)
         {
             GhostBehavior();
