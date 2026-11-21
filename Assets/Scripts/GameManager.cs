@@ -18,6 +18,7 @@ public class GameManager : MonoBehaviour
     }
 
     [SerializeField] private Tilemap wallTilemap;
+    [SerializeField] private Tilemap pelletTilemap;
     [SerializeField] private Ghost[] ghosts;
 
     private StateDuration[] stateDurations;
@@ -27,19 +28,32 @@ public class GameManager : MonoBehaviour
     private Ghost.GhostState ghostState;
     private Ghost.GhostState currentNormalGhostState;
     private GameState gameState = GameState.WaitingToStart;
+    private int remainingPellets;
 
 
     private void Awake()
     {
         Instance = this;
         InitializeStateDurantionList();
-
+        remainingPellets = pelletTilemap.transform.childCount;
     }
 
     private void Start()
     {
         Pacman.Instance.OnPowerPelletEaten += Pacman_OnPowerPelletEaten;
+        Pacman.Instance.OnPelletEaten += Pacman_OnPelletEaten;
         Pacman.Instance.OnFirstInput += Pacman_OnFirstInput;
+    }
+
+    private void Pacman_OnPelletEaten(object sender, Pacman.OnPelletEatenEventArgs e)
+    {
+        remainingPellets--;
+        if (remainingPellets <= 0)
+        {
+            gameState = GameState.GameWon;
+        }
+
+        Debug.Log(remainingPellets);
     }
 
     private void Pacman_OnFirstInput(object sender, EventArgs e)

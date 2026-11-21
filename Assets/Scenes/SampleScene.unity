@@ -12633,10 +12633,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   wallTilemap: {fileID: 472379312}
+  pelletTilemap: {fileID: 1210646637}
   ghosts:
   - {fileID: 2122362657}
   - {fileID: 1448794531}
   - {fileID: 1612934523}
+  - {fileID: 518528459}
 --- !u!1001 &749289775
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -96,7 +96,7 @@ public class Pacman : MonoBehaviour
                 Destroy(collider.gameObject);
                 pelletsConsumed++;
 
-                OnPelletEaten(this, new OnPelletEatenEventArgs
+                OnPelletEaten?.Invoke(this, new OnPelletEatenEventArgs
                 {
                     pellets = pelletsConsumed
                 });

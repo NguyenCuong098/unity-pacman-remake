@@ -69,8 +69,6 @@ public class Ghost : MonoBehaviour
             forcedReverse = true;
             SetGhostSpeed();
         }
-
-        Debug.Log(ghostState);
     }
 
     private void Update()
