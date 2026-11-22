@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
         WaitingToStart,
         Playing,
         GameWon,    
+        GameOver,
     }
 
     [SerializeField] private Tilemap wallTilemap;
@@ -43,6 +44,12 @@ public class GameManager : MonoBehaviour
         Pacman.Instance.OnPowerPelletEaten += Pacman_OnPowerPelletEaten;
         Pacman.Instance.OnPelletEaten += Pacman_OnPelletEaten;
         Pacman.Instance.OnFirstInput += Pacman_OnFirstInput;
+        Pacman.Instance.OnPacmanDies += Pacman_OnPacmanDies;
+    }
+
+    private void Pacman_OnPacmanDies(object sender, EventArgs e)
+    {
+        gameState = GameState.GameOver;
     }
 
     private void Pacman_OnPelletEaten(object sender, Pacman.OnPelletEatenEventArgs e)
@@ -166,7 +173,9 @@ public class GameManager : MonoBehaviour
         if (Pacman.Instance != null)
         {
             Pacman.Instance.OnPowerPelletEaten -= Pacman_OnPowerPelletEaten;
+            Pacman.Instance.OnPelletEaten -= Pacman_OnPelletEaten;
             Pacman.Instance.OnFirstInput -= Pacman_OnFirstInput;
+            Pacman.Instance.OnPacmanDies -= Pacman_OnPacmanDies;
         }
     }
 
