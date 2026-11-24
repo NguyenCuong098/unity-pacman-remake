@@ -5,10 +5,15 @@ using UnityEngine.Tilemaps;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
-    public event EventHandler<OnStateChangedEventArgs> OnStateChanged;
-    public class OnStateChangedEventArgs : EventArgs
+    public event EventHandler<OnGhostStateChangedEventArgs> OnGhostStateChanged;
+    public class OnGhostStateChangedEventArgs : EventArgs
     {
         public Ghost.GhostState ghostStateEventArgs;
+    }
+    public event EventHandler<OnGameStateChangedEventArgs> OnGameStateChanged;
+    public class OnGameStateChangedEventArgs : EventArgs
+    {
+        public GameState gameState;
     }
     public enum GameState
     {
@@ -50,6 +55,10 @@ public class GameManager : MonoBehaviour
     private void Pacman_OnPacmanDies(object sender, EventArgs e)
     {
         gameState = GameState.GameOver;
+        OnGameStateChanged?.Invoke(this, new OnGameStateChangedEventArgs
+        {
+            gameState = gameState
+        });
     }
 
     private void Pacman_OnPelletEaten(object sender, Pacman.OnPelletEatenEventArgs e)
@@ -58,6 +67,10 @@ public class GameManager : MonoBehaviour
         if (remainingPellets <= 0)
         {
             gameState = GameState.GameWon;
+            OnGameStateChanged?.Invoke(this, new OnGameStateChangedEventArgs
+            {
+                gameState = gameState
+            });
         }
 
         Debug.Log(remainingPellets);
@@ -66,12 +79,16 @@ public class GameManager : MonoBehaviour
     private void Pacman_OnFirstInput(object sender, EventArgs e)
     {
         gameState = GameState.Playing;
+        OnGameStateChanged?.Invoke(this, new OnGameStateChangedEventArgs
+        {
+            gameState = gameState
+        });
     }
 
     private void Pacman_OnPowerPelletEaten(object sender, EventArgs e)
     {
         ghostState = Ghost.GhostState.Frighten;
-        OnStateChanged?.Invoke(this, new OnStateChangedEventArgs
+        OnGhostStateChanged?.Invoke(this, new OnGhostStateChangedEventArgs
         {
             ghostStateEventArgs = ghostState
         });
@@ -120,7 +137,7 @@ public class GameManager : MonoBehaviour
         {
             ghostState = currentNormalGhostState;
 
-            OnStateChanged?.Invoke(this, new OnStateChangedEventArgs
+            OnGhostStateChanged?.Invoke(this, new OnGhostStateChangedEventArgs
             {
                 ghostStateEventArgs = ghostState
             });
@@ -139,7 +156,7 @@ public class GameManager : MonoBehaviour
             ghostState = stateDurations[index].ghostState;
             currentNormalGhostState = ghostState;
 
-            OnStateChanged?.Invoke(this, new OnStateChangedEventArgs
+            OnGhostStateChanged?.Invoke(this, new OnGhostStateChangedEventArgs
             {
                 ghostStateEventArgs = ghostState
             });

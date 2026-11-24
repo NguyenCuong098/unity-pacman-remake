@@ -46,7 +46,7 @@ public class Ghost : MonoBehaviour
 
     protected virtual void Start()
     {
-        GameManager.Instance.OnStateChanged += GameManager_OnStateChanged;
+        GameManager.Instance.OnGhostStateChanged += GameManager_OnGhostStateChanged;
         Pacman.Instance.OnPelletEaten += Pacman_OnPelletEaten;
     }
 
@@ -61,7 +61,7 @@ public class Ghost : MonoBehaviour
         }
     }
 
-    private void GameManager_OnStateChanged(object sender, GameManager.OnStateChangedEventArgs e)
+    private void GameManager_OnGhostStateChanged(object sender, GameManager.OnGhostStateChangedEventArgs e)
     {
         if (ghostState != GhostState.Dead && !isInSpawn)
         {
@@ -275,7 +275,7 @@ public class Ghost : MonoBehaviour
     {
         if (GameManager.Instance != null)
         {
-            GameManager.Instance.OnStateChanged -= GameManager_OnStateChanged;
+            GameManager.Instance.OnGhostStateChanged -= GameManager_OnGhostStateChanged;
         }
         if (Pacman.Instance != null)
         {
