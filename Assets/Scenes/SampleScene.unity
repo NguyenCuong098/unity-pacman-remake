@@ -22413,6 +22413,7 @@ GameObject:
   - component: {fileID: 1754351256}
   - component: {fileID: 1754351257}
   - component: {fileID: 1754351258}
+  - component: {fileID: 1754351259}
   m_Layer: 0
   m_Name: PacmanSprite
   m_TagString: Untagged
@@ -22517,6 +22518,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1754351259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1754351255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 929a4e4c53fb61442b1a4b5014dc2b7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PacmanVisual
 --- !u!1001 &1756888189
 PrefabInstance:
   m_ObjectHideFlags: 0

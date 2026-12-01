@@ -1,13 +1,17 @@
+using System;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
 public class GridMovement : MonoBehaviour
 {
+    public event EventHandler OnEntityMoved;
+
     [SerializeField] private float moveSpeed = 5f;
     
     private Vector3Int currectMoveDirection;
     private Vector3Int nextMoveDirection;
     private Vector3Int targetTile;
+    private bool isMoving = false;
 
     private void Awake()
     {
@@ -26,6 +30,11 @@ public class GridMovement : MonoBehaviour
             {
                 targetTile = Vector3Int.RoundToInt(nextTile);
                 currectMoveDirection = nextMoveDirection;
+
+                if (currectMoveDirection != Vector3Int.zero)
+                {
+                    isMoving = true;
+                }
             }
             else
             {
@@ -34,10 +43,13 @@ public class GridMovement : MonoBehaviour
                 if (!IsTileWalkable(nextTile))
                 {
                     nextTile = Vector3Int.RoundToInt(transform.position);
+                    isMoving = false;
                 }
 
                 targetTile = Vector3Int.RoundToInt(nextTile);
             }
+
+            OnEntityMoved?.Invoke(this, EventArgs.Empty);
         }
 
         transform.position = Vector3.MoveTowards(transform.position, targetTile, moveSpeed * Time.deltaTime);
@@ -82,5 +94,10 @@ public class GridMovement : MonoBehaviour
     {
         targetTile = Vector3Int.RoundToInt(transform.position);
         currectMoveDirection = Vector3Int.zero;
+    }
+
+    public bool IsEntityMoving()
+    {
+        return isMoving;
     }
 }

@@ -45,6 +45,21 @@ public class Pacman : MonoBehaviour
         }
     }
 
+    public Vector3Int GetVector3IntPacmanPosition()
+    {
+        return Vector3Int.RoundToInt(transform.position);
+    }
+
+    public Vector3Int GetPacmanCurrentMoveDirection()
+    {
+        return gridMovement.GetCurrentMoveDirection();
+    }
+
+    public GridMovement GetPacmanGridMovement()
+    {
+        return gridMovement;
+    }
+
     private void HandleInput()
     {
         if (Keyboard.current.wKey.isPressed)
@@ -126,15 +141,5 @@ public class Pacman : MonoBehaviour
                 isDead = true;
             }
         }
-    }
-
-    public Vector3Int GetVector3IntPacmanPosition()
-    {
-        return Vector3Int.RoundToInt(transform.position);
-    }
-
-    public Vector3Int GetPacmanCurrentMoveDirection()
-    {
-        return gridMovement.GetCurrentMoveDirection();
     }
 }
