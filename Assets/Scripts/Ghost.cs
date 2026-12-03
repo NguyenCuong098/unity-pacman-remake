@@ -12,6 +12,13 @@ public class Ghost : MonoBehaviour
         Dead,
     }
 
+    public event EventHandler<OnStateChangedEventArgs> OnStateChanged;
+    public class OnStateChangedEventArgs : EventArgs
+    {
+        public GhostState ghostState;
+    }
+    public event EventHandler OnGhostRevive;
+
     [SerializeField] protected Transform favoriteCorner;
     [SerializeField] private Transform spawnDoor;
     [SerializeField] private Transform insideSpawn;
@@ -63,9 +70,17 @@ public class Ghost : MonoBehaviour
 
     private void GameManager_OnGhostStateChanged(object sender, GameManager.OnGhostStateChangedEventArgs e)
     {
-        if (ghostState != GhostState.Dead && !isInSpawn)
+        if (ghostState == GhostState.Dead) { return; }
+
+        ghostState = e.ghostStateEventArgs;
+
+        OnStateChanged?.Invoke(this, new OnStateChangedEventArgs
         {
-            ghostState = e.ghostStateEventArgs;
+            ghostState = ghostState
+        });
+
+        if (!isInSpawn)
+        {
             forcedReverse = true;
             SetGhostSpeed();
         }
@@ -98,6 +113,16 @@ public class Ghost : MonoBehaviour
         deadPhase = DeadPhase.ReturingToSpawn;
 
         SetGhostSpeed();
+
+        OnStateChanged?.Invoke(this, new OnStateChangedEventArgs
+        {
+            ghostState = ghostState
+        });
+    }
+
+    public GridMovement GetGhostGridMovement()
+    {
+        return gridMovement;
     }
 
     protected virtual void SetChaseTarget()
@@ -205,6 +230,11 @@ public class Ghost : MonoBehaviour
         if (transform.position == insideSpawn.position)
         {
             deadPhase = DeadPhase.ExitingSpawn;
+
+            if (ghostState == GhostState.Dead)
+            {
+                OnGhostRevive?.Invoke(this, EventArgs.Empty);
+            }
         }
     }
 
@@ -228,12 +258,17 @@ public class Ghost : MonoBehaviour
         if (transform.position == spawnDoor.position)
         {
             ghostVisual.localPosition = defaultVisualPosition;
-            SetGhostStateToCurrentGhostState();
             gridMovement.ResetGridMovement();
             isInSpawn = false;
             isCenterInSpawn = false;
+            SetGhostSpeed();
 
             deadPhase = DeadPhase.ReturingToSpawn;
+
+            if (ghostState != GhostState.Frighten)
+            {
+                SetGhostStateToCurrentGhostState();
+            }
         }
     }
 
@@ -269,6 +304,10 @@ public class Ghost : MonoBehaviour
     {
         ghostState = GameManager.Instance.GetCurrentGhostState();
         SetGhostSpeed();
+        OnStateChanged?.Invoke(this, new OnStateChangedEventArgs
+        {
+            ghostState = ghostState
+        });
     }
 
     private void OnDestroy()
