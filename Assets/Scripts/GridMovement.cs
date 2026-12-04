@@ -12,16 +12,25 @@ public class GridMovement : MonoBehaviour
     private Vector3Int nextMoveDirection;
     private Vector3Int targetTile;
     private bool isMoving = false;
+    private int rightTunnelX;
+    private int leftTunnelX;
 
     private void Awake()
     {
         targetTile = Vector3Int.RoundToInt(transform.position);
     }
 
+    private void Start()
+    {
+        rightTunnelX = GameManager.Instance.GetRightTunnelWarpIntPosition();
+        leftTunnelX = GameManager.Instance.GetLeftTunnelWarpIntPosition();
+    }
+
     public void HandleGridMovement(Vector2Int inputDirection)
     {
         if (transform.position == targetTile)
         {
+            WarpTunnel();
         
             nextMoveDirection = new Vector3Int(inputDirection.x, inputDirection.y, 0);
             Vector3 nextTile = transform.position + nextMoveDirection;
@@ -99,5 +108,17 @@ public class GridMovement : MonoBehaviour
     public bool IsEntityMoving()
     {
         return isMoving;
+    }
+
+    private void WarpTunnel()
+    {
+        if (transform.position.x >= rightTunnelX && currectMoveDirection == Vector3Int.right)
+        {
+            transform.position = new Vector3(leftTunnelX, transform.position.y, transform.position.z);
+        }
+        if (transform.position.x <= leftTunnelX && currectMoveDirection == Vector3Int.left)
+        {
+            transform.position = new Vector3(rightTunnelX, transform.position.y, transform.position.z);
+        }
     }
 }

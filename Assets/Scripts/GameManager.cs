@@ -19,13 +19,15 @@ public class GameManager : MonoBehaviour
     {
         WaitingToStart,
         Playing,
-        GameWon,    
+        GameWon,
         GameOver,
     }
 
     [SerializeField] private Tilemap wallTilemap;
     [SerializeField] private Tilemap pelletTilemap;
     [SerializeField] private Ghost[] ghosts;
+    [SerializeField] private Transform rightTunnelWarpPosition;
+    [SerializeField] private Transform leftTunnelWarpPosition;
 
     private StateDuration[] stateDurations;
     private float timer = 0f;
@@ -128,6 +130,16 @@ public class GameManager : MonoBehaviour
     {
         return gameState;
     }
+
+    public int GetRightTunnelWarpIntPosition()
+    {
+        return (int)rightTunnelWarpPosition.position.x;
+    }
+    public int GetLeftTunnelWarpIntPosition()
+    {
+        return (int)leftTunnelWarpPosition.position.x;
+    }
+
 
     private void HandleFrighterTimer()
     {
