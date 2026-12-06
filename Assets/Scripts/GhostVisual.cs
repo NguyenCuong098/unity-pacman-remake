@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using static Ghost;
 
 public class GhostVisual : MonoBehaviour
@@ -27,7 +28,13 @@ public class GhostVisual : MonoBehaviour
 
         ghost.OnStateChanged += Ghost_OnStateChanged;
         ghost.OnGhostRevive += Ghost_OnGhostRevive;
+        ghost.OnEnteringAndExitingSpawn += Ghost_OnEnteringAndExitingSpawn;
         ghostGridMovement.OnEntityMoved += GhostGridMovement_OnEntityMoved;
+    }
+
+    private void Ghost_OnEnteringAndExitingSpawn(object sender, OnEnteringAndExitingSpawnEventArgs e)
+    {
+        SetEyesDirection(e.direction);
     }
 
     private void Ghost_OnGhostRevive(object sender, System.EventArgs e)
@@ -65,22 +72,27 @@ public class GhostVisual : MonoBehaviour
         {
             Vector3 moveDirection = ghostGridMovement.GetCurrentMoveDirection();
 
-            if (moveDirection == Vector3.up)
-            {
-                eyesSpriteRenderer.sprite = eyesUp;
-            }
-            if (moveDirection == Vector3.down)
-            {
-                eyesSpriteRenderer.sprite = eyesDown;
-            }
-            if (moveDirection == Vector3.right)
-            {
-                eyesSpriteRenderer.sprite = eyesRight;
-            }
-            if (moveDirection == Vector3.left)
-            {
-                eyesSpriteRenderer.sprite = eyesLeft;
-            }
+            SetEyesDirection(moveDirection);
+        }
+    }
+
+    private void SetEyesDirection(Vector3 moveDirection)
+    {
+        if (moveDirection == Vector3.up)
+        {
+            eyesSpriteRenderer.sprite = eyesUp;
+        }
+        if (moveDirection == Vector3.down)
+        {
+            eyesSpriteRenderer.sprite = eyesDown;
+        }
+        if (moveDirection == Vector3.right)
+        {
+            eyesSpriteRenderer.sprite = eyesRight;
+        }
+        if (moveDirection == Vector3.left)
+        {
+            eyesSpriteRenderer.sprite = eyesLeft;
         }
     }
 
@@ -90,6 +102,7 @@ public class GhostVisual : MonoBehaviour
         {
             ghost.OnStateChanged -= Ghost_OnStateChanged;
             ghost.OnGhostRevive -= Ghost_OnGhostRevive;
+            ghost.OnEnteringAndExitingSpawn -= Ghost_OnEnteringAndExitingSpawn;
         }
 
         if (ghostGridMovement != null)

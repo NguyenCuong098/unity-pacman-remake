@@ -17,6 +17,11 @@ public class Ghost : MonoBehaviour
     {
         public GhostState ghostState;
     }
+    public event EventHandler<OnEnteringAndExitingSpawnEventArgs> OnEnteringAndExitingSpawn;
+    public class OnEnteringAndExitingSpawnEventArgs : EventArgs
+    {
+        public Vector3 direction;
+    }
     public event EventHandler OnGhostRevive;
 
     [SerializeField] protected Transform favoriteCorner;
@@ -227,6 +232,11 @@ public class Ghost : MonoBehaviour
         float moveSpeed = 5;
         transform.position = Vector3.MoveTowards(transform.position, insideSpawn.position, moveSpeed * Time.deltaTime);
 
+        OnEnteringAndExitingSpawn?.Invoke(this, new OnEnteringAndExitingSpawnEventArgs
+        {
+            direction = Vector3.down
+        });
+
         if (transform.position == insideSpawn.position)
         {
             deadPhase = DeadPhase.ExitingSpawn;
@@ -249,10 +259,29 @@ public class Ghost : MonoBehaviour
         if (isCenterInSpawn)
         {
             transform.position = Vector3.MoveTowards(transform.position, spawnDoor.position, moveSpeed * Time.deltaTime);
+
+            OnEnteringAndExitingSpawn?.Invoke(this, new OnEnteringAndExitingSpawnEventArgs
+            {
+                direction = Vector3.up
+            });
         }
         else
         {
             transform.position = Vector3.MoveTowards(transform.position, insideSpawn.position, moveSpeed * Time.deltaTime);
+
+            Vector3 direction = Vector3.zero;
+            if (transform.position.x > insideSpawn.position.x)
+            {
+                direction = Vector3.left;
+            }
+            else
+            {
+                direction = Vector3.right;
+            }
+            OnEnteringAndExitingSpawn?.Invoke(this, new OnEnteringAndExitingSpawnEventArgs
+            {
+                direction = direction
+            });
         }
 
         if (transform.position == spawnDoor.position)
