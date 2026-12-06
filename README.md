@@ -14,7 +14,7 @@ A recreation of **Pac-Man** built from scratch in Unity and C#, featuring custom
 * **Classic Wave & Frightened Cycles:** Timed `Scatter` and `Chase` waves interrupted by Power Pellets, turning ghosts vulnerable (`Frighten`) before regenerating (`Dead`) inside the spawn house.
 * **Spawn House Release System:** Ghosts start inside the ghost house and exit sequentially as Pac-Man consumes pellets.
 * **Side Wrap-Around Tunnels:** Seamless horizontal teleportation across map boundaries for both Pac-Man and ghosts.
-* **Complete Game Loop:** Start-on-first-input trigger (`Ready!`), win condition when all pellets are cleared, game-over state on collision, and instant replay/retry flow.
+* **Complete Game Loop:** Start-on-first-input trigger, win condition when all pellets are cleared, game-over state on collision, and instant replay/retry flow.
 
 ---
 
