@@ -34,6 +34,8 @@ public class Pacman : MonoBehaviour
         {
             HandleInput();
 
+            if(GameManager.Instance.GetGameState() != GameManager.GameState.Playing) { return; }
+
             gridMovement.HandleGridMovement(inputDirection);
 
             CheckGhostCollision();
