@@ -11,6 +11,7 @@ A recreation of **Pac-Man** built from scratch in Unity and C#, featuring custom
   * **Pinky (Pink):** Ambush behavior targeting 4 tiles ahead of Pac-Man's active movement direction.
   * **Inky (Cyan):** Flanking behavior calculated by doubling the vector from Blinky to 2 tiles ahead of Pac-Man.
   * **Clyde (Orange):** Proximity-aware pursuit that chases Pac-Man directly until within 8 tiles, then retreats to his scatter corner.
+* **Responsive Input Buffering:** Queues player turn inputs before reaching an intersection so Pac-Man executes corners smoothly without dropping keypresses.
 * **Classic Wave & Frightened Cycles:** Timed `Scatter` and `Chase` waves interrupted by Power Pellets, turning ghosts vulnerable (`Frighten`) before regenerating (`Dead`) inside the spawn house.
 * **Spawn House Release System:** Ghosts start inside the ghost house and exit sequentially as Pac-Man consumes pellets.
 * **Side Wrap-Around Tunnels:** Seamless horizontal teleportation across map boundaries for both Pac-Man and ghosts.
