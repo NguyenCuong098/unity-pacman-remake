@@ -72,7 +72,7 @@ Assets/
 
 1. Clone the repository:
    ```bash
-   https://github.com/NguyenCuong098/unity-pacman-remake.git
+   git clone https://github.com/NguyenCuong098/unity-pacman-remake.git
    ```
 2. Open **Unity Hub** and add the cloned project folder *(built with Unity 6000.6.2f1)*.
 3. Open the main scene inside `Assets/Scenes/` and press **Play** in the Unity Editor.
