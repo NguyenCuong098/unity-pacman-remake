@@ -2,6 +2,8 @@
 
 A recreation of **Pac-Man** built from scratch in Unity and C#, featuring custom grid-based movement, ghost AI personalities, state machines, and event-driven UI and animation systems.
 
+### 🕹️ [Play Live in Browser on itch.io](https://nguyencuong098.itch.io/pac-man-remake-in-unity)
+
 ---
 
 ## 🎮 Gameplay Features
